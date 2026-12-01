@@ -13,7 +13,7 @@ pipeline {
             steps {
                 echo 'Levantando contenedor para escaneo de seguridad...'
                 sh 'docker rm -f app-test || true'
-                sh 'docker run -d --name app-test -p 5000:5000 app-devsecops:latest'
+                sh 'docker run -d --name app-test -p 5001:5000 app-devsecops:latest'
                 sh 'sleep 5'
             }
         }
@@ -21,7 +21,7 @@ pipeline {
         stage('3. Pruebas de Seguridad (OWASP ZAP)') {
             steps {
                 echo 'Ejecutando escaneo automatizado con OWASP ZAP...'
-                sh 'docker run --rm --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:5000 || true'
+                sh 'docker run --rm --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:5001 || true'
             }
         }
 
